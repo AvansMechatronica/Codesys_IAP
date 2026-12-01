@@ -1,26 +1,75 @@
 name: documentation
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: ['2025', '2026']
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+# Elke branch is een schooljaar. Bij een push worden ALLE schooljaren opnieuw gebouwd
+# en samen gepubliceerd op GitHub Pages:
+#   <site>/2025/  <- branch 2025
+#   <site>/2026/  <- branch 2026
+#   <site>/       <- doorverwijzing naar het nieuwste schooljaar (laatste in de lijst)
+# Nieuw schooljaar? Maak een branch aan en voeg het jaar hieronder toe (in alle branches).
+env:
+  SCHOOLJAREN: '2025 2026'
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
 
 jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Install dependencies
         run: pip install sphinx sphinx_rtd_theme myst_parser sphinx-copybutton
-      - name: Sphinx build
+
+      - name: Sphinx build (alleen deze branch, controle bij pull request)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: sphinx-build -b html documentation _build
+
+      - name: Sphinx build (alle schooljaren)
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
-          sphinx-build documentation _build
+          set -e
+          mkdir -p _site
+          gebouwd=""
+          for jaar in $SCHOOLJAREN; do
+            if ! git rev-parse --verify --quiet "origin/$jaar" > /dev/null; then
+              echo "::warning::Branch $jaar bestaat (nog) niet op GitHub, schooljaar $jaar wordt overgeslagen."
+              continue
+            fi
+            git worktree add --detach "_src/$jaar" "origin/$jaar"
+            DOCS_VERSION="$jaar" sphinx-build -b html "_src/$jaar/documentation" "_site/$jaar"
+            gebouwd="$gebouwd $jaar"
+          done
+          nieuwste=$(echo $gebouwd | awk '{print $NF}')
+          python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' $gebouwd > _site/versions.json
+          cat > _site/index.html <<HTML
+          <!DOCTYPE html>
+          <html lang="nl"><head><meta charset="utf-8">
+          <title>Doorsturen naar schooljaar $nieuwste</title>
+          <meta http-equiv="refresh" content="0; url=$nieuwste/index.html">
+          <link rel="canonical" href="$nieuwste/index.html">
+          </head><body><p><a href="$nieuwste/index.html">Ga naar schooljaar $nieuwste</a></p></body></html>
+          HTML
+
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: peaceiris/actions-gh-pages@v4
+        if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: _build/
+          publish_dir: _site/
           force_orphan: true
