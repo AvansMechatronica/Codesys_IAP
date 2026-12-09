@@ -41,9 +41,9 @@ De volgende besturingseisen zijn aan de orde:
 
 ### Tips voor de opdracht
 * Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“Magazijn Structured Text 2V1 - OO PLC programming.project”*
+    * *“2 - Magazijn OO Programming.project”*
         * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
-        * Zie map: Opdrachten\IAP
+        * Zie map: Workspace\Opdrachten
 * Het hoofdprogramma “MagazijnTest” POU is al geheel voorbereid in hoef je niet meer te wijzigen
     * De klasse **“magazijnClass”** is in de “MagazijnTest” POU afgeleid als “magazijn” object.
     * Let op: Wijzig in geen geval de code in de map Simulatie

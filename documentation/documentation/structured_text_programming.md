@@ -27,9 +27,9 @@ De volgende besturingseisen zijn aan de orde:
 * Maak eerst een testspecificatie
 * Maak een structured-tekst programma van de beschreven besturingseisen 
 * Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“Magazijn Structured Text 2V1 - Structured Text.project”*
+    * *“1 - Magazijn Structured Text.project”*
     * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
-    * Zie map: Opdrachten\IAP
+    * Zie map: Workspace\Opdrachten
 * Plaats je structured tekst code in de “main (PRG)” POU
     * *Let op: Wijzig in geen geval de code in de map Simulatie*
 
