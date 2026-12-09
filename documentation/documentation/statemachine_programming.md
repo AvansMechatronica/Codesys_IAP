@@ -42,18 +42,17 @@ In onderstaande afbeelding is het UML state-dagram weergegeven van de toestanden
 
 ### Tips voor de opdracht
 * Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“2 - Magazijn OO Programming.project”*
+    * *“2-1 - Magazijn OO Programming.project”*
         * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
         * Zie map: Workspace\Opdrachten
-* Het hoofdprogramma “MagazijnTest” POU is al geheel voorbereid in hoef je niet meer te wijzigen
+* Volg de TODO's in het project
+* Het hoofdprogramma “MagazijnTest” POU is grotendeels voorbereid
     * De klasse **“magazijnClass”** is in de “MagazijnTest” POU afgeleid als “magazijn” object.
+    * Koppel de I/O via een **magazijnIO**-structuur met REF= en geef die met **initialize()** aan het object
     * Let op: Wijzig in geen geval de code in de map Simulatie
 * Maak de klasse **“MagazijnClass”** compleet
-    * Maak eerst de member functies, denk na over
-        * Parameters/variabelen
-        * Return waardes
-    * Maak de code voor alle memberfuncties van de klasse compleet
-    * Let op: De magazijn toestanden/states zijn al voorbereid in de "**magazijnStates**" enumeratie.  
+    * De member functies zijn al gedeclareerd; maak de code voor alle memberfuncties van de klasse compleet
+    * Maak zelf de enumeratie "**magazijnStates**" met de toestanden uit het statediagram en haal daarna het commentaar rond eState en de CASE in cycle() weg.
 * Test simulatie de simulatie aan de hand van je testspecificatie
 
 ## Opdracht 2 Realworld

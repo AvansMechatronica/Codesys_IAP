@@ -41,18 +41,25 @@ De volgende besturingseisen zijn aan de orde:
 
 ### Tips voor de opdracht
 * Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“2 - Magazijn OO Programming.project”*
+    * *“2-1 - Magazijn OO Programming.project”*
         * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
         * Zie map: Workspace\Opdrachten
-* Het hoofdprogramma “MagazijnTest” POU is al geheel voorbereid in hoef je niet meer te wijzigen
+* Volg de TODO's in het project
+* Het hoofdprogramma “MagazijnTest” POU is grotendeels voorbereid
     * De klasse **“magazijnClass”** is in de “MagazijnTest” POU afgeleid als “magazijn” object.
+    * Koppel de I/O via een **magazijnIO**-structuur met REF= en geef die met **initialize()** aan het object
     * Let op: Wijzig in geen geval de code in de map Simulatie
 * Maak de klasse **“MagazijnClass”** compleet
-    * Maak eerst de member functies, denk na over
-        * Parameters/variabelen
-        * Return waardes
-    * Maak de code voor alle memberfuncties van de klasse compleet
+    * Maak de enumeratie **magazijnStates** met de toestanden uit het statediagram
+    * De member functies zijn al gedeclareerd; maak de code voor alle memberfuncties van de klasse compleet
 * Test simulatie de simulatie aan de hand van je testspecificatie
+
+### Vervolgopdracht: twee magazijnen
+* Maak gebruik van het voorbereide Codesys project *“2-2 - Dual Magazijn OO Programming.project”* (map Workspace\Opdrachten)
+* De klasse **“MagazijnClass”** is gegeven en verander je niet; je werkt alleen in “MagazijnTest”
+* Maak twee objecten van **MagazijnClass**, elk met hun eigen I/O (io1, io2, REF= en initialize())
+* Na één druk op start stoot het programma om de beurt een beker uit magazijn 1 en magazijn 2, tot beide magazijnen leeg zijn
+* Bediening en signalering zijn gezamenlijk; test met de visualisatie **DualMagazijnHMI**
 
 ## Opdracht 2 Realworld
 * Om het programma te testen in realworld wordt er gebruik gemaakt van één van de PLC opstellingen met een bekermagazijn.

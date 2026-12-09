@@ -31,6 +31,8 @@ De volgende besturingseisen zijn aan de orde:
     * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
     * Zie map: Workspace\Opdrachten
 * Plaats je structured tekst code in de “main (PRG)” POU
+    * Volg de TODO's in Main: de declaraties en de lege CASE-takken staan al klaar
+    * Maak zelf de enumeratie **magazijnStates** met de toestanden uit het statediagram en haal daarna het commentaar rond eState en de CASE weg
     * *Let op: Wijzig in geen geval de code in de map Simulatie*
 
 * Test simulatie de simulatie aan de hand van je testspecificatie
