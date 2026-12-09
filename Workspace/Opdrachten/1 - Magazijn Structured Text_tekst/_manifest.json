@@ -1,0 +1,41 @@
+{
+  "project": "D:\\Codesys_IAP\\Workspace\\Opdrachten\\1 - Magazijn Structured Text.project", 
+  "objects": [
+    {
+      "guid": "5e56ae87-ba35-45d4-b1ac-4d6d0bfa13a7", 
+      "type": "pou", 
+      "file": "Simulatie/MagazijnSim.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "43897f4f-5ee7-47b6-8546-8090bd443650", 
+      "type": "gvl", 
+      "file": "Simulatie/SIM.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "be2a53db-7c9e-4ad3-a860-a2bf4436dd09", 
+      "type": "dut", 
+      "file": "Simulatie/MagazijnDUT.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "caeaf2bb-7110-4972-9d22-b545b612d4f8", 
+      "type": "pou", 
+      "file": "Programma Structured Text/Main.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "58ee4d45-df74-4fec-a985-3e12e398af03", 
+      "type": "gvl", 
+      "file": "GVL.st", 
+      "impl": false, 
+      "decl": true
+    }
+  ], 
+  "niet_tekstuele_implementatie": []
+}

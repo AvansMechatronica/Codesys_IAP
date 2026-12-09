@@ -1,0 +1,118 @@
+{
+  "project": "D:\\Codesys_IAP\\Workspace\\Opdrachten\\2 - Magazijn OO Programming.project", 
+  "objects": [
+    {
+      "guid": "5e56ae87-ba35-45d4-b1ac-4d6d0bfa13a7", 
+      "type": "pou", 
+      "file": "Simulatie/MagazijnSim.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "43897f4f-5ee7-47b6-8546-8090bd443650", 
+      "type": "gvl", 
+      "file": "Simulatie/SIM.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "be2a53db-7c9e-4ad3-a860-a2bf4436dd09", 
+      "type": "dut", 
+      "file": "Simulatie/MagazijnDUT.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "47da0db0-135b-47c0-a128-68a315ff003c", 
+      "type": "pou", 
+      "file": "Programma Structured Text/MagazijnClass.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "58ee4d45-df74-4fec-a985-3e12e398af03", 
+      "type": "gvl", 
+      "file": "GVL.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "15232f76-62a5-43b2-9caf-70fe865b9c31", 
+      "type": "pou", 
+      "file": "Programma Structured Text/TestProgramms/MagazijnTest.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "5b48ad23-1162-4c34-811e-b83da26be02b", 
+      "type": "dut", 
+      "file": "Programma Structured Text/magazijnIO.st", 
+      "impl": false, 
+      "decl": true
+    }, 
+    {
+      "guid": "6ce1879b-cc79-4aeb-b8cc-8ed8262b97ca", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/cycle.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "f76ae854-e1c0-48b1-9fee-33a953d3bf5f", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/initialize.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "e48f71e8-a712-4bf7-93c1-8ad224ed7e16", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/start.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "0eff0813-102e-47d3-ba1c-3dbfb73dc361", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/noodstop.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "8cb81742-715b-4d09-8330-ffa1792e691e", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/reset.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "25d48aee-1e04-419b-8de2-6c8c0cd9574e", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/isError.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "a63201d4-db83-47b7-9bef-c1d2c19ab465", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/isMagazijnLeeg.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "d7be8413-6dab-4e11-99d6-dbb017fbb58b", 
+      "type": "method", 
+      "file": "Programma Structured Text/MagazijnClass/isKlaar.st", 
+      "impl": true, 
+      "decl": true
+    }, 
+    {
+      "guid": "5bef5e18-6795-44a9-bb4c-d91d39fda7c9", 
+      "type": "dut", 
+      "file": "Programma Structured Text/magazijnStates.st", 
+      "impl": false, 
+      "decl": true
+    }
+  ], 
+  "niet_tekstuele_implementatie": []
+}
