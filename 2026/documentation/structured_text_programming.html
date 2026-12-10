@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opdracht 1: Structured Text &mdash; Avans: Codesys Geavanceerd PLC Programmeren workshop 2026 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/schooljaar.css?v=8c22058a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e16a331"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script src="../_static/schooljaar.js?v=2b7bbe76"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Opdracht 2: Eén klasse, één object" href="object_oriented_programming.html" />
+    <link rel="prev" title="Inleiding" href="inleiding.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: Codesys Geavanceerd PLC Programmeren workshop
+              <img src="../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html">Inleiding</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Opdracht 1: Structured Text</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#leerdoel">Leerdoel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#de-opstelling-het-bekermagazijn">De opstelling: het bekermagazijn</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#besturingseisen">Besturingseisen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#de-i-o-in-de-gvl">De I/O in de GVL</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#van-statediagram-naar-code">Van statediagram naar code</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cilinderslag-bewaken-met-een-ton">Cilinderslag bewaken met een TON</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#aan-de-slag">Aan de slag</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tips">Tips</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="object_oriented_programming.html">Opdracht 2: Eén klasse, één object</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overzetter_programming.html">Opdracht 3: Twee objecten laten samenwerken</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sorteerstation_programming.html">Opdracht 4: Sorteerstation (uitdaging)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="codesys_installatie.html">Codesys installatie</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: Codesys Geavanceerd PLC Programmeren workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Opdracht 1: Structured Text</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/structured_text_programming.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="opdracht-1-structured-text">
+<h1>Opdracht 1: Structured Text<a class="headerlink" href="#opdracht-1-structured-text" title="Link to this heading"></a></h1>
+<p><em>Les 1, presentaties: “Structured Text” en “Structured Text syntax” (naslag)</em></p>
+<section id="leerdoel">
+<h2>Leerdoel<a class="headerlink" href="#leerdoel" title="Link to this heading"></a></h2>
+<p>Je schrijft een besturing in Structured Text voor het bekermagazijn, ontworpen met een UML-statediagram, en test die in simulatie tegen een testspecificatie.</p>
+</section>
+<section id="de-opstelling-het-bekermagazijn">
+<h2>De opstelling: het bekermagazijn<a class="headerlink" href="#de-opstelling-het-bekermagazijn" title="Link to this heading"></a></h2>
+<p>Een cilinder stoot steeds één beker uit het magazijn. Je bedient het magazijn met de knoppen start, reset en noodstop; drie lampen (groen, geel en rood) geven de toestand aan.</p>
+<p><img alt="image" src="../_images/beker_magazijn_sumulatie.png" /></p>
+<p><strong>Bekermagazijn in de simulatie</strong></p>
+<section id="besturingseisen">
+<h3>Besturingseisen<a class="headerlink" href="#besturingseisen" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Na opstarten brandt de groene lamp.</p></li>
+<li><p>Start stoot één beker uit, alleen als het magazijn niet leeg is; tijdens het uitstoten is groen uit.</p></li>
+<li><p>Is het magazijn leeg, dan brandt de gele lamp.</p></li>
+<li><p>Start bij een leeg magazijn: rode lamp aan, groene uit, het systeem gaat in <strong>error</strong>.</p></li>
+<li><p>Reset heft de error op: rood uit, groen aan.</p></li>
+<li><p>Noodstop: alle actuatoren worden direct uitgeschakeld en het systeem gaat in <strong>error</strong>.</p></li>
+</ul>
+</section>
+<section id="de-i-o-in-de-gvl">
+<h3>De I/O in de GVL<a class="headerlink" href="#de-i-o-in-de-gvl" title="Link to this heading"></a></h3>
+<p>De inputs (<code class="docutils literal notranslate"><span class="pre">Ix_...</span></code>) en outputs (<code class="docutils literal notranslate"><span class="pre">Qx_...</span></code>) van het magazijn zijn gedeclareerd in de GVL, bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">Ix_MagazijnLeeg</span></code>, <code class="docutils literal notranslate"><span class="pre">Ix_UitstoterBekerIn</span></code>, <code class="docutils literal notranslate"><span class="pre">Ix_UitstoterBekerUit</span></code> en <code class="docutils literal notranslate"><span class="pre">Qx_BekerUitstoten</span></code>. Jouw code komt in het programma <strong>Main (PRG)</strong>.</p>
+</section>
+</section>
+<section id="van-statediagram-naar-code">
+<h2>Van statediagram naar code<a class="headerlink" href="#van-statediagram-naar-code" title="Link to this heading"></a></h2>
+<p>Eerst ontwerpen, dan programmeren. Het gedrag van het magazijn staat in een UML-statediagram:</p>
+<p><img alt="image" src="../_images/les1_statediagram_magazijn.png" /></p>
+<ul class="simple">
+<li><p>Een <strong>toestand</strong> is een afgeronde rechthoek.</p></li>
+<li><p>Een <strong>event</strong> staat als tekst bij de pijl, een <strong>[guard]</strong> is een voorwaarde voor de overgang.</p></li>
+<li><p>Noodstop leidt vanuit elke toestand naar <em>error</em>.</p></li>
+</ul>
+<p>Het statediagram zet je in twee stappen om naar Structured Text: de toestanden worden een <strong>ENUM</strong> en elke toestand krijgt een eigen tak in een <strong>CASE</strong>.</p>
+<p><img alt="image" src="../_images/les1_enum_case.png" /></p>
+<section id="cilinderslag-bewaken-met-een-ton">
+<h3>Cilinderslag bewaken met een TON<a class="headerlink" href="#cilinderslag-bewaken-met-een-ton" title="Link to this heading"></a></h3>
+<p>Zonder lucht of met een defecte eindschakelaar blijft de besturing in <em>travel_out</em> of <em>travel_in</em> hangen. Bewaak de slag daarom met een timer (TON): duurt de slag te lang, dan volgt een time-out naar <em>error</em>. Roep de timer elke cyclus aan, buiten de CASE.</p>
+<p><img alt="image" src="../_images/les1_ton_bewaking.png" /></p>
+</section>
+</section>
+<section id="aan-de-slag">
+<h2>Aan de slag<a class="headerlink" href="#aan-de-slag" title="Link to this heading"></a></h2>
+<p>Maak gebruik van het voorbereide CODESYS project <em>“1 - Magazijn Structured Text.project”</em> in de map <strong>Workspace\Opdrachten</strong> (download: https://github.com/AvansMechatronica/Codesys_IAP.git).</p>
+<ol class="arabic simple">
+<li><p><strong>Testspecificatie</strong>: maak eerst een testspecificatie met minimaal 6 testgevallen: start, leeg, start bij leeg magazijn, reset, noodstop en opnieuw vullen. Bedenk ook wat de besturing moet doen bij de foutknoppen in de simulatie (luchtdruk, <em>Is In</em>, <em>Is Uit</em>).</p></li>
+<li><p><strong>ENUM + CASE</strong>: volg de TODO’s in Main.</p>
+<ul class="simple">
+<li><p>De declaraties (<code class="docutils literal notranslate"><span class="pre">rtStart</span></code>, <code class="docutils literal notranslate"><span class="pre">rtReset</span></code>, <code class="docutils literal notranslate"><span class="pre">tonSlag</span></code>) en de lege CASE-takken staan al klaar.</p></li>
+<li><p>Maak zelf de enumeratie <strong>magazijnStates</strong> (DUT) met de toestanden uit het statediagram.</p></li>
+<li><p>Haal daarna het commentaar rond <code class="docutils literal notranslate"><span class="pre">eState</span></code> en de CASE weg en schrijf de besturing.</p></li>
+</ul>
+</li>
+<li><p><strong>Testen</strong>: test in de simulatie tegen je testspecificatie, ook met de foutknoppen.</p></li>
+</ol>
+<section id="tips">
+<h3>Tips<a class="headerlink" href="#tips" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Gebruik flanken (<code class="docutils literal notranslate"><span class="pre">R_TRIG</span></code>) voor de knoppen: een event is precies één cyclus TRUE.</p></li>
+<li><p>Gebruik de juiste prefix voor de namen van variabelen.</p></li>
+<li><p>Zorg dat de simulatie-applicatie actief is.</p></li>
+<li><p>Wijzig nooit de code in de map <em>Simulatie</em>.</p></li>
+<li><p>De syntax van Structured Text (datatypes, IF/CASE/FOR, STRUCT/ENUM/ARRAY, functies en functieblokken) vind je in de presentatie “Structured Text syntax”.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="inleiding.html" class="btn btn-neutral float-left" title="Inleiding" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="object_oriented_programming.html" class="btn btn-neutral float-right" title="Opdracht 2: Eén klasse, één object" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

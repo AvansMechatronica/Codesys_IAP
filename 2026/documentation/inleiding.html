@@ -1,0 +1,212 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inleiding &mdash; Avans: Codesys Geavanceerd PLC Programmeren workshop 2026 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/schooljaar.css?v=8c22058a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e16a331"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script src="../_static/schooljaar.js?v=2b7bbe76"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Opdracht 1: Structured Text" href="structured_text_programming.html" />
+    <link rel="prev" title="Welkom bij de Codesys Geavanceerd PLC Programmeren workshop" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: Codesys Geavanceerd PLC Programmeren workshop
+              <img src="../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Inleiding</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#waarom-object-georienteerd">Waarom object-georiënteerd?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opbouw">Opbouw</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#simulatie">Simulatie</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#de-projecten-downloaden">De projecten downloaden</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#afspraken-over-naamgeving">Afspraken over naamgeving</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="structured_text_programming.html">Opdracht 1: Structured Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="object_oriented_programming.html">Opdracht 2: Eén klasse, één object</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overzetter_programming.html">Opdracht 3: Twee objecten laten samenwerken</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sorteerstation_programming.html">Opdracht 4: Sorteerstation (uitdaging)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="codesys_installatie.html">Codesys installatie</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: Codesys Geavanceerd PLC Programmeren workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Inleiding</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/inleiding.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="inleiding">
+<h1>Inleiding<a class="headerlink" href="#inleiding" title="Link to this heading"></a></h1>
+<p>In deze workshop leer je een PLC object-georiënteerd programmeren in <strong>Structured Text</strong> (IEC 61131-3) met CODESYS. Je werkt aan één opstelling die steeds groter wordt: eerst een bekermagazijn, daarna een magazijn met een overzetter en tot slot een compleet sorteerstation.</p>
+<section id="waarom-object-georienteerd">
+<h2>Waarom object-georiënteerd?<a class="headerlink" href="#waarom-object-georienteerd" title="Link to this heading"></a></h2>
+<p>Machines worden groter, modulairder en veranderen vaker. Klassieke PLC-code groeit daar slecht in mee: elk gelijk station krijgt een gekopieerde versie van de code en iedere POU kan elke globale variabele lezen en schrijven. Met klassen en objecten beschrijf je een machinedeel één keer; elk object heeft zijn eigen toestand en zijn eigen I/O. Andere code gebruikt een object alleen via zijn methodes, zoals <code class="docutils literal notranslate"><span class="pre">start()</span></code>, <code class="docutils literal notranslate"><span class="pre">isKlaar()</span></code> en <code class="docutils literal notranslate"><span class="pre">isError()</span></code>.</p>
+</section>
+<section id="opbouw">
+<h2>Opbouw<a class="headerlink" href="#opbouw" title="Link to this heading"></a></h2>
+<p>Elke les bestaat uit een college van 30 minuten en 30 minuten zelfwerkzaamheid. De presentaties en de opdrachten sluiten op elkaar aan:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Les</p></th>
+<th class="head"><p>Presentatie</p></th>
+<th class="head"><p>Opdracht</p></th>
+<th class="head"><p>CODESYS project</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Noodzaak en rol van OO-PLC</p></td>
+<td><p>-</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
+<td><p>Structured Text (en naslag: Structured Text syntax)</p></td>
+<td><p><a class="reference internal" href="structured_text_programming.html"><span class="std std-doc">Opdracht 1</span></a></p></td>
+<td><p><em>1 - Magazijn Structured Text</em></p></td>
+</tr>
+<tr class="row-even"><td><p>2</p></td>
+<td><p>Eén klasse, één object</p></td>
+<td><p><a class="reference internal" href="object_oriented_programming.html"><span class="std std-doc">Opdracht 2-1</span></a></p></td>
+<td><p><em>2-1 - Magazijn OO Programming</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Eén klasse, één object</p></td>
+<td><p><a class="reference internal" href="object_oriented_programming.html"><span class="std std-doc">Opdracht 2-2</span></a></p></td>
+<td><p><em>2-2 - Dual Magazijn OO Programming</em></p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Twee objecten laten samenwerken</p></td>
+<td><p><a class="reference internal" href="overzetter_programming.html"><span class="std std-doc">Opdracht 3</span></a></p></td>
+<td><p><em>3 - Magazijn Overzetter OO Programming</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><p>-</p></td>
+<td><p><a class="reference internal" href="sorteerstation_programming.html"><span class="std std-doc">Opdracht 4 (uitdaging)</span></a></p></td>
+<td><p><em>4 - Sorteerstation OO Programming</em></p></td>
+</tr>
+</tbody>
+</table>
+<p>Je werkt in elke opdracht met dezelfde aanpak:</p>
+<ol class="arabic simple">
+<li><p><strong>Eerst ontwerpen</strong>: een klassediagram voor de structuur en een UML-statediagram voor het gedrag.</p></li>
+<li><p><strong>Dan programmeren</strong>: het statediagram wordt een ENUM met toestanden en een <code class="docutils literal notranslate"><span class="pre">CASE</span></code> in de methode <code class="docutils literal notranslate"><span class="pre">cycle()</span></code>.</p></li>
+<li><p><strong>Testen</strong>: eerst een testspecificatie maken, daarna testen in de simulatie. Test eerst elk object los en daarna het geheel.</p></li>
+</ol>
+</section>
+<section id="simulatie">
+<h2>Simulatie<a class="headerlink" href="#simulatie" title="Link to this heading"></a></h2>
+<p>Alle opdrachten worden in de <strong>simulatie</strong> van CODESYS uitgevoerd; je hebt geen fysieke PLC nodig. Elk project bevat een map <em>Simulatie</em> met een gesimuleerde opstelling en een visualisatie waarop je de opstelling bedient en ziet bewegen.</p>
+<ul class="simple">
+<li><p>Wijzig <strong>nooit</strong> de code in de map <em>Simulatie</em>.</p></li>
+<li><p>Met de vinkjes in de visualisatie (bijvoorbeeld luchtdruk, <em>Is In</em> en <em>Is Uit</em>) boots je storingen na. Neem die mee in je testspecificatie.</p></li>
+</ul>
+</section>
+<section id="de-projecten-downloaden">
+<h2>De projecten downloaden<a class="headerlink" href="#de-projecten-downloaden" title="Link to this heading"></a></h2>
+<p>Je kunt de CODESYS projecten downloaden via <a class="reference external" href="https://github.com/AvansMechatronica/Codesys_IAP">deze github link</a>.</p>
+<ul class="simple">
+<li><p>De opdrachten staan in de map <strong>Workspace\Opdrachten</strong>.</p></li>
+<li><p>In elk project staan <strong>TODO’s</strong> in de code: ze geven aan wat je zelf moet maken. Zoek ze op met <em>Bewerken → Zoeken</em> (zoekterm <code class="docutils literal notranslate"><span class="pre">TODO</span></code>).</p></li>
+<li><p>Pak het zip-bestand uit op een voor jou bekende plaats.</p></li>
+<li><p>Het pad naar de hoofdmap mag niet meer dan 200 karakters bevatten.</p></li>
+<li><p>Bij voorkeur <strong>niet opslaan</strong> in een OneDrive-map.</p></li>
+</ul>
+</section>
+<section id="afspraken-over-naamgeving">
+<h2>Afspraken over naamgeving<a class="headerlink" href="#afspraken-over-naamgeving" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>De prefix van een variabele geeft het type: <code class="docutils literal notranslate"><span class="pre">x</span></code> BOOL, <code class="docutils literal notranslate"><span class="pre">i</span></code> INT, <code class="docutils literal notranslate"><span class="pre">t</span></code> TIME, <code class="docutils literal notranslate"><span class="pre">e</span></code> ENUM, <code class="docutils literal notranslate"><span class="pre">ton</span></code> TON, <code class="docutils literal notranslate"><span class="pre">rt</span></code> R_TRIG.</p></li>
+<li><p>Inputs beginnen met <code class="docutils literal notranslate"><span class="pre">Ix_</span></code>, outputs met <code class="docutils literal notranslate"><span class="pre">Qx_</span></code>; ze staan in de GVL.</p></li>
+<li><p>Klassen eindigen op <code class="docutils literal notranslate"><span class="pre">Class</span></code> (bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">MagazijnClass</span></code>), ENUM’s met toestanden op <code class="docutils literal notranslate"><span class="pre">States</span></code> (bijvoorbeeld <code class="docutils literal notranslate"><span class="pre">magazijnStates</span></code>).</p></li>
+</ul>
+<p>Veel succes en plezier bij deze workshop.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Welkom bij de Codesys Geavanceerd PLC Programmeren workshop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="structured_text_programming.html" class="btn btn-neutral float-right" title="Opdracht 1: Structured Text" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

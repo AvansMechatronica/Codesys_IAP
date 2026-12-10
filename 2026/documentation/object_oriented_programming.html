@@ -1,0 +1,254 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opdracht 2: Eén klasse, één object &mdash; Avans: Codesys Geavanceerd PLC Programmeren workshop 2026 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/schooljaar.css?v=8c22058a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e16a331"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script src="../_static/schooljaar.js?v=2b7bbe76"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Opdracht 3: Twee objecten laten samenwerken" href="overzetter_programming.html" />
+    <link rel="prev" title="Opdracht 1: Structured Text" href="structured_text_programming.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: Codesys Geavanceerd PLC Programmeren workshop
+              <img src="../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structured_text_programming.html">Opdracht 1: Structured Text</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Opdracht 2: Eén klasse, één object</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#leerdoel">Leerdoel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#waarom-een-klasse">Waarom een klasse?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#het-klassediagram-van-magazijnclass">Het klassediagram van MagazijnClass</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#de-methodes-van-magazijnclass">De methodes van MagazijnClass</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#statediagram-naar-cycle">Statediagram naar cycle()</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#i-o-via-referenties">I/O via referenties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#opdracht-2-1-magazijnclass">Opdracht 2-1: MagazijnClass</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tips">Tips</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#opdracht-2-2-twee-magazijnen">Opdracht 2-2: twee magazijnen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#extra-opdracht-hmi">Extra opdracht: HMI</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#de-methodes-van-hmiclass">De methodes van hmiClass</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Tips</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="overzetter_programming.html">Opdracht 3: Twee objecten laten samenwerken</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sorteerstation_programming.html">Opdracht 4: Sorteerstation (uitdaging)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="codesys_installatie.html">Codesys installatie</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: Codesys Geavanceerd PLC Programmeren workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Opdracht 2: Eén klasse, één object</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/object_oriented_programming.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="opdracht-2-een-klasse-een-object">
+<h1>Opdracht 2: Eén klasse, één object<a class="headerlink" href="#opdracht-2-een-klasse-een-object" title="Link to this heading"></a></h1>
+<p><em>Les 2, presentatie: “Eén klasse, één object”</em></p>
+<section id="leerdoel">
+<h2>Leerdoel<a class="headerlink" href="#leerdoel" title="Link to this heading"></a></h2>
+<p>Je brengt de besturing uit opdracht 1 onder in de klasse <strong>MagazijnClass</strong> volgens een gegeven klassediagram, maakt er een object van en koppelt de I/O via referenties. Daarna laat je twee objecten van dezelfde klasse samenwerken.</p>
+</section>
+<section id="waarom-een-klasse">
+<h2>Waarom een klasse?<a class="headerlink" href="#waarom-een-klasse" title="Link to this heading"></a></h2>
+<p>In opdracht 1 kent Main precies één magazijn, met vaste namen uit de GVL. Een tweede magazijn betekent: alle code kopiëren en elke variabelenaam aanpassen. Met een klasse schrijf je de code één keer en maak je er zoveel objecten van als je nodig hebt, elk met zijn eigen toestand en zijn eigen I/O.</p>
+<p>In CODESYS is een klasse een <code class="docutils literal notranslate"><span class="pre">FUNCTION_BLOCK</span></code> met methodes. Een object doet niets uit zichzelf: roep <code class="docutils literal notranslate"><span class="pre">magazijn.cycle()</span></code> elke PLC-cyclus aan, daarin draait het statediagram. Het object maak je aan in het testprogramma <strong>MagazijnTest</strong>; dat vervangt de Main uit opdracht 1.</p>
+</section>
+<section id="het-klassediagram-van-magazijnclass">
+<h2>Het klassediagram van MagazijnClass<a class="headerlink" href="#het-klassediagram-van-magazijnclass" title="Link to this heading"></a></h2>
+<p><img alt="image" src="../_images/les2_klassediagram_magazijn.png" /></p>
+<ul class="simple">
+<li><p><strong>-</strong> <em>private</em>: alleen de klasse zelf ziet het. Attributen zijn altijd private.</p></li>
+<li><p><strong>+</strong> <em>public</em>: andere programma’s mogen de methode aanroepen.</p></li>
+</ul>
+<section id="de-methodes-van-magazijnclass">
+<h3>De methodes van MagazijnClass<a class="headerlink" href="#de-methodes-van-magazijnclass" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>cycle()</strong>: voert elke PLC-cyclus het statediagram uit en schrijft de outputs.</p></li>
+<li><p><strong>initialize(IORef)</strong>: koppelt de I/O van het object (zie <em>I/O via referenties</em>).</p></li>
+<li><p><strong>start() : BOOL</strong>: start het uitstoten van één beker. Start bij een leeg magazijn gaat naar error.</p></li>
+<li><p><strong>noodstop()</strong>: zet alle actuatoren direct uit; het object gaat in error.</p></li>
+<li><p><strong>reset()</strong>: heft de error op.</p></li>
+<li><p><strong>isError() : BOOL</strong>: TRUE als het object in error staat.</p></li>
+<li><p><strong>isMagazijnLeeg() : BOOL</strong>: TRUE als het magazijn leeg is.</p></li>
+<li><p><strong>isKlaar() : BOOL</strong>: TRUE als er een nieuwe start gegeven kan worden.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">start()</span></code>, <code class="docutils literal notranslate"><span class="pre">noodstop()</span></code> en <code class="docutils literal notranslate"><span class="pre">reset()</span></code> wijzigen alleen <code class="docutils literal notranslate"><span class="pre">eState</span></code>; de outputs worden in <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> geschreven.</p>
+</section>
+</section>
+<section id="statediagram-naar-cycle">
+<h2>Statediagram naar cycle()<a class="headerlink" href="#statediagram-naar-cycle" title="Link to this heading"></a></h2>
+<p>Het statediagram uit opdracht 1 blijft hetzelfde; de CASE verhuist naar de methode <code class="docutils literal notranslate"><span class="pre">cycle()</span></code>. Elke cyclus doet <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> dezelfde vier stappen:</p>
+<p><img alt="image" src="../_images/les2_cycle_stappen.png" /></p>
+<ol class="arabic simple">
+<li><p><strong>Input events detecteren</strong>: flanken met <code class="docutils literal notranslate"><span class="pre">R_TRIG</span></code> (<code class="docutils literal notranslate"><span class="pre">rtUit</span></code>, <code class="docutils literal notranslate"><span class="pre">rtIn</span></code>).</p></li>
+<li><p><strong>Bewaken</strong>: de timer <code class="docutils literal notranslate"><span class="pre">tonSlag</span></code> bijwerken; duurt een slag te lang, dan is dat een time-out.</p></li>
+<li><p><strong>Statemachine bijwerken</strong>: <code class="docutils literal notranslate"><span class="pre">CASE</span> <span class="pre">eState</span> <span class="pre">OF</span></code>; bij een event of time-out volgt een transitie.</p></li>
+<li><p><strong>Outputs schrijven</strong>: bij de transitie.</p></li>
+</ol>
+</section>
+<section id="i-o-via-referenties">
+<h2>I/O via referenties<a class="headerlink" href="#i-o-via-referenties" title="Link to this heading"></a></h2>
+<p>Gebruikt de klasse de GVL direct, dan werkt ze maar voor één magazijn met vaste namen. Daarom krijgt het object zijn I/O via een structuur met referenties, <strong>magazijnIO</strong>. In het testprogramma koppel je elk signaal met <code class="docutils literal notranslate"><span class="pre">REF=</span></code> aan de GVL en geef je de structuur met <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> aan het object. Het attribuut <code class="docutils literal notranslate"><span class="pre">xGekoppeld</span></code> zorgt dat <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> pas iets doet als de referenties geldig zijn.</p>
+<p><img alt="image" src="../_images/les2_io_referenties.png" /></p>
+</section>
+<section id="opdracht-2-1-magazijnclass">
+<h2>Opdracht 2-1: MagazijnClass<a class="headerlink" href="#opdracht-2-1-magazijnclass" title="Link to this heading"></a></h2>
+<p>Maak gebruik van het voorbereide CODESYS project <em>“2-1 - Magazijn OO Programming.project”</em> in de map <strong>Workspace\Opdrachten</strong> (download: https://github.com/AvansMechatronica/Codesys_IAP.git). Volg de TODO’s in het project.</p>
+<ol class="arabic simple">
+<li><p><strong>ENUM en referenties</strong></p>
+<ul class="simple">
+<li><p>Maak de enumeratie <strong>magazijnStates</strong> met de toestanden uit het statediagram en haal het commentaar rond <code class="docutils literal notranslate"><span class="pre">eState</span></code> weg.</p></li>
+<li><p>Koppel in <strong>MagazijnTest</strong> de I/O: vul een <code class="docutils literal notranslate"><span class="pre">magazijnIO</span></code>-structuur met <code class="docutils literal notranslate"><span class="pre">REF=</span></code> en roep <code class="docutils literal notranslate"><span class="pre">magazijn.initialize()</span></code> aan.</p></li>
+</ul>
+</li>
+<li><p><strong>CASE overzetten naar cycle()</strong>: maak <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> en de overige methodes compleet. De methodes zijn al gedeclareerd.</p></li>
+<li><p><strong>Testen</strong>: met de testspecificatie uit opdracht 1. Die moet ongewijzigd slagen.</p></li>
+</ol>
+<section id="tips">
+<h3>Tips<a class="headerlink" href="#tips" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Pas de besturing alleen aan in MagazijnClass en MagazijnTest.</p></li>
+<li><p>Wijzig nooit de code in de map <em>Simulatie</em>.</p></li>
+</ul>
+</section>
+</section>
+<section id="opdracht-2-2-twee-magazijnen">
+<h2>Opdracht 2-2: twee magazijnen<a class="headerlink" href="#opdracht-2-2-twee-magazijnen" title="Link to this heading"></a></h2>
+<p>Twee magazijnen, één MagazijnClass. Maak gebruik van het voorbereide CODESYS project <em>“2-2 - Dual Magazijn OO Programming.project”</em> in de map <strong>Workspace\Opdrachten</strong>.</p>
+<p><strong>MagazijnClass is gegeven en verander je niet.</strong> Je werkt alleen in <strong>MagazijnTest</strong>; volg de TODO’s.</p>
+<ol class="arabic simple">
+<li><p><strong>I/O toekennen</strong>: maak twee objecten van MagazijnClass, elk met een eigen <code class="docutils literal notranslate"><span class="pre">magazijnIO</span></code> (<code class="docutils literal notranslate"><span class="pre">io1</span></code>, <code class="docutils literal notranslate"><span class="pre">io2</span></code>), gekoppeld met <code class="docutils literal notranslate"><span class="pre">REF=</span></code> en <code class="docutils literal notranslate"><span class="pre">initialize()</span></code>.</p></li>
+<li><p><strong>Bediening</strong>: één set knoppen voor beide magazijnen: start, stop, reset en noodstop.</p></li>
+<li><p><strong>Samenwerken</strong>: na één druk op start stoot het programma om de beurt een beker uit magazijn 1 en magazijn 2, tot beide magazijnen leeg zijn. Een leeg magazijn wordt overgeslagen.</p></li>
+<li><p><strong>Signalering</strong>: één set lampen voor beide magazijnen. Test met de visualisatie <strong>DualMagazijnHMI</strong>.</p></li>
+</ol>
+<p>Zo zie je de belofte van object-georiënteerd programmeren: de klasse gebruik je twee keer zonder één regel code te kopiëren.</p>
+</section>
+<section id="extra-opdracht-hmi">
+<h2>Extra opdracht: HMI<a class="headerlink" href="#extra-opdracht-hmi" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Maak een HMI waarop de volgende items aanwezig zijn:</p>
+<ul>
+<li><p><strong>Aantal uitgestoten</strong>: teller (indicator) die aangeeft hoeveel bekers er per magazijn zijn uitgestoten</p></li>
+<li><p><strong>Reset aantal</strong>: knop (control) waarmee de teller van het aantal uitgestoten bekers op 0 gezet kan worden</p></li>
+<li><p><strong>Error</strong>: lamp (indicator) die aangeeft dat het systeem in de fout-toestand staat</p></li>
+</ul>
+</li>
+<li><p>Bij de HMI hoort de klasse <strong>hmiClass</strong></p></li>
+</ul>
+<p><img alt="image" src="../_images/klasse_diagram_2.png" /></p>
+<section id="de-methodes-van-hmiclass">
+<h3>De methodes van hmiClass<a class="headerlink" href="#de-methodes-van-hmiclass" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>incrementAantal()</strong>: verhoogt het aantal bekers op het HMI-paneel met 1</p></li>
+<li><p><strong>getAantal()</strong>: geeft het aantal getelde bekers terug aan de aanroepende klasse</p></li>
+<li><p><strong>setError()</strong>: afhankelijk van een meegegeven parameter licht de Error-lamp op</p></li>
+<li><p><strong>reset()</strong>: zet de Error-lamp uit en zet de teller van het aantal bekers op 0</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>Tips<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Maak een HMI-paneel (visualisatie) met de 3 indicators/controls (aantal, Reset aantal en Error) en koppel ze aan globale variabelen met functionele namen.</p></li>
+<li><p>Maak de klasse <strong>hmiClass</strong> met de bijbehorende methodes.</p></li>
+<li><p>Maak een object van <strong>hmiClass</strong> in MagazijnTest, met een functionele naam.</p></li>
+<li><p>Maak MagazijnTest compleet, zodat de HMI gaat functioneren, en test in de simulatie.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="structured_text_programming.html" class="btn btn-neutral float-left" title="Opdracht 1: Structured Text" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="overzetter_programming.html" class="btn btn-neutral float-right" title="Opdracht 3: Twee objecten laten samenwerken" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opdracht 3: Twee objecten laten samenwerken &mdash; Avans: Codesys Geavanceerd PLC Programmeren workshop 2026 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/schooljaar.css?v=8c22058a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e16a331"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script src="../_static/schooljaar.js?v=2b7bbe76"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Opdracht 4: Sorteerstation (uitdaging)" href="sorteerstation_programming.html" />
+    <link rel="prev" title="Opdracht 2: Eén klasse, één object" href="object_oriented_programming.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: Codesys Geavanceerd PLC Programmeren workshop
+              <img src="../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structured_text_programming.html">Opdracht 1: Structured Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="object_oriented_programming.html">Opdracht 2: Eén klasse, één object</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Opdracht 3: Twee objecten laten samenwerken</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#leerdoel">Leerdoel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#de-nieuwe-opstelling">De nieuwe opstelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#klassediagram-met-associaties">Klassediagram met associaties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#statediagram-overzetterclass">Statediagram OverzetterClass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coordinatie-als-statediagram">Coördinatie als statediagram</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#integratietest">Integratietest</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aan-de-slag">Aan de slag</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tips">Tips</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sorteerstation_programming.html">Opdracht 4: Sorteerstation (uitdaging)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="codesys_installatie.html">Codesys installatie</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: Codesys Geavanceerd PLC Programmeren workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Opdracht 3: Twee objecten laten samenwerken</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/overzetter_programming.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="opdracht-3-twee-objecten-laten-samenwerken">
+<h1>Opdracht 3: Twee objecten laten samenwerken<a class="headerlink" href="#opdracht-3-twee-objecten-laten-samenwerken" title="Link to this heading"></a></h1>
+<p><em>Les 3, presentatie: “Twee objecten laten samenwerken”</em></p>
+<section id="leerdoel">
+<h2>Leerdoel<a class="headerlink" href="#leerdoel" title="Link to this heading"></a></h2>
+<p>Je laat een magazijn- en een overzetterobject samenwerken via een coördinerende klasse, ontworpen met een klassediagram met associaties en een statediagram. Je test eerst de objecten los en daarna het geheel.</p>
+</section>
+<section id="de-nieuwe-opstelling">
+<h2>De nieuwe opstelling<a class="headerlink" href="#de-nieuwe-opstelling" title="Link to this heading"></a></h2>
+<p><img alt="image" src="../_images/les3_opstelling.png" /></p>
+<ul class="simple">
+<li><p>Nieuwe simulatie: een magazijn en een overzetter, zonder sorteergoten.</p></li>
+<li><p>De overzetter pakt een beker links met vacuüm op en zet hem rechts op de afgifteplaats af.</p></li>
+<li><p><strong>Zichtbare controle</strong>: elke beker die het magazijn verlaat, moet op de afgifteplaats verschijnen met dezelfde kleur.</p></li>
+</ul>
+</section>
+<section id="klassediagram-met-associaties">
+<h2>Klassediagram met associaties<a class="headerlink" href="#klassediagram-met-associaties" title="Link to this heading"></a></h2>
+<p><strong>StationClass</strong> coördineert: het station heeft een magazijn en een overzetter als attribuut (associatie, multipliciteit 1) en praat met die objecten alleen via hun methodes.</p>
+<p><img alt="image" src="../_images/les3_klassediagram_station.png" /></p>
+</section>
+<section id="statediagram-overzetterclass">
+<h2>Statediagram OverzetterClass<a class="headerlink" href="#statediagram-overzetterclass" title="Link to this heading"></a></h2>
+<p><img alt="image" src="../_images/les3_statediagram_overzetter.png" /></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">start()</span></code> werkt alleen vanuit <em>is_midden</em>; <code class="docutils literal notranslate"><span class="pre">isKlaar()</span></code> wordt TRUE in <em>is_midden</em>.</p></li>
+<li><p>Fout of noodstop: <em>error</em>. <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> en <code class="docutils literal notranslate"><span class="pre">reset()</span></code> sturen de arm eerst naar een veilige stand.</p></li>
+<li><p>In het midden zit geen eindschakelaar: <em>ga_naar_midden</em> gebruikt een timer van 2 s, die je elke cyclus buiten de CASE aanroept.</p></li>
+</ul>
+</section>
+<section id="coordinatie-als-statediagram">
+<h2>Coördinatie als statediagram<a class="headerlink" href="#coordinatie-als-statediagram" title="Link to this heading"></a></h2>
+<p>Het station regelt, de objecten voeren uit.</p>
+<p><img alt="image" src="../_images/les3_statediagram_station.png" /></p>
+<p><strong>Spelregels</strong></p>
+<ul class="simple">
+<li><p>Objecten praten alleen via methodes: <code class="docutils literal notranslate"><span class="pre">start()</span></code>, <code class="docutils literal notranslate"><span class="pre">isKlaar()</span></code> en <code class="docutils literal notranslate"><span class="pre">isError()</span></code>.</p></li>
+<li><p>Kom nooit aan de I/O van een ander object.</p></li>
+<li><p>Noodstop en reset geeft het station door aan beide objecten.</p></li>
+</ul>
+<p>In <code class="docutils literal notranslate"><span class="pre">StationClass.cycle()</span></code> laat het station eerst de objecten hun eigen <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> uitvoeren, dan zet een fout in een van de objecten het station in error en daarna volgt de CASE van de coördinatie.</p>
+</section>
+<section id="integratietest">
+<h2>Integratietest<a class="headerlink" href="#integratietest" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>MagazijnTest</strong>: het magazijn los, met de testspecificatie uit opdracht 1.</p></li>
+<li><p><strong>OverzetterTest</strong>: de overzetter los, gedrag volgens zijn statediagram.</p></li>
+<li><p><strong>Station</strong>: samen, inclusief de overdracht en fouten halverwege.</p></li>
+</ol>
+<p>Een los object test je door in de taakconfiguratie (MainTask) de aanroep van Main te vervangen door MagazijnTest of OverzetterTest (map <em>TestProgramms</em>). De taak <em>Simulatie</em> blijft de simulatie aanroepen.</p>
+</section>
+<section id="aan-de-slag">
+<h2>Aan de slag<a class="headerlink" href="#aan-de-slag" title="Link to this heading"></a></h2>
+<p>Maak gebruik van het voorbereide CODESYS project <em>“3 - Magazijn Overzetter OO Programming.project”</em> in de map <strong>Workspace\Opdrachten</strong> (download: https://github.com/AvansMechatronica/Codesys_IAP.git). MagazijnClass is gegeven (de uitwerking van opdracht 2-1).</p>
+<ol class="arabic simple">
+<li><p><strong>OverzetterClass.cycle()</strong>: schrijf het statediagram van de overzetter (TODO 1 t/m 7) en test los met OverzetterTest. De overige methodes van OverzetterClass zijn gegeven.</p></li>
+<li><p><strong>Ontwerp StationClass</strong>: maak het klassediagram af en teken het coördinatie-statediagram.</p></li>
+<li><p><strong>StationClass.cycle()</strong>: schrijf de coördinatie (TODO 1 t/m 3). <code class="docutils literal notranslate"><span class="pre">start()</span></code>, <code class="docutils literal notranslate"><span class="pre">noodstop()</span></code>, <code class="docutils literal notranslate"><span class="pre">reset()</span></code>, <code class="docutils literal notranslate"><span class="pre">isKlaar()</span></code>, <code class="docutils literal notranslate"><span class="pre">initialize()</span></code> en de I/O-koppeling in Main zijn gegeven.</p></li>
+<li><p><strong>Integratietest</strong>: eerst de objecten los, daarna het station.</p></li>
+</ol>
+<p><strong>Resultaat</strong>: drie samenwerkende klassen, de basis voor opdracht 4.</p>
+<section id="tips">
+<h3>Tips<a class="headerlink" href="#tips" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Wijzig nooit de code in de map <em>Simulatie</em>.</p></li>
+<li><p>De toestanden staan al klaar in de map <em>States</em> (<code class="docutils literal notranslate"><span class="pre">magazijnStates</span></code>, <code class="docutils literal notranslate"><span class="pre">overzetterStates</span></code>, <code class="docutils literal notranslate"><span class="pre">stationStates</span></code>), de I/O-structuren in de map <em>Structures</em>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="object_oriented_programming.html" class="btn btn-neutral float-left" title="Opdracht 2: Eén klasse, één object" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="sorteerstation_programming.html" class="btn btn-neutral float-right" title="Opdracht 4: Sorteerstation (uitdaging)" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

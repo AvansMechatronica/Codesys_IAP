@@ -1,0 +1,218 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="nl" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opdracht 4: Sorteerstation (uitdaging) &mdash; Avans: Codesys Geavanceerd PLC Programmeren workshop 2026 documentatie</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/schooljaar.css?v=8c22058a" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e16a331"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=f281be69"></script>
+      <script src="../_static/translations.js?v=e4d38c6a"></script>
+      <script src="../_static/schooljaar.js?v=2b7bbe76"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Zoeken" href="../search.html" />
+    <link rel="next" title="Codesys installatie" href="codesys_installatie.html" />
+    <link rel="prev" title="Opdracht 3: Twee objecten laten samenwerken" href="overzetter_programming.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Avans: Codesys Geavanceerd PLC Programmeren workshop
+              <img src="../_static/avans-hogeschool-logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Zoek in documentatie" aria-label="Zoek in documentatie" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigatiemenu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="inleiding.html">Inleiding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="structured_text_programming.html">Opdracht 1: Structured Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="object_oriented_programming.html">Opdracht 2: Eén klasse, één object</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overzetter_programming.html">Opdracht 3: Twee objecten laten samenwerken</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Opdracht 4: Sorteerstation (uitdaging)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#leerdoel">Leerdoel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#de-opstelling">De opstelling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#statediagram-sorteergootclass">Statediagram SorteerGootClass</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aan-de-slag">Aan de slag</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tips">Tips</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="codesys_installatie.html">Codesys installatie</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Navigatiemenu voor mobiel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Avans: Codesys Geavanceerd PLC Programmeren workshop</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Paginanavigatie">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Opdracht 4: Sorteerstation (uitdaging)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/documentation/sorteerstation_programming.md.txt" rel="nofollow"> Bekijk paginabron</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="opdracht-4-sorteerstation-uitdaging">
+<h1>Opdracht 4: Sorteerstation (uitdaging)<a class="headerlink" href="#opdracht-4-sorteerstation-uitdaging" title="Link to this heading"></a></h1>
+<p><em>Uitdaging na les 3; hier hoort geen aparte presentatie bij.</em></p>
+<section id="leerdoel">
+<h2>Leerdoel<a class="headerlink" href="#leerdoel" title="Link to this heading"></a></h2>
+<p>Je breidt het station uit opdracht 3 uit met een sorteergoot. Je schrijft zelf een complete klasse met een samengesteld statediagram en neemt het nieuwe object op in de coördinatie van het station.</p>
+</section>
+<section id="de-opstelling">
+<h2>De opstelling<a class="headerlink" href="#de-opstelling" title="Link to this heading"></a></h2>
+<p>Het sorteerstation bestaat uit vier samenwerkende delen:</p>
+<ul class="simple">
+<li><p><strong>Magazijn</strong> (<code class="docutils literal notranslate"><span class="pre">MagazijnClass</span></code>): stoot een beker uit. Gegeven.</p></li>
+<li><p><strong>Overzetter</strong> (<code class="docutils literal notranslate"><span class="pre">OverzetterClass</span></code>): zet de beker op de transportband. Gegeven.</p></li>
+<li><p><strong>Sorteergoot</strong> (<code class="docutils literal notranslate"><span class="pre">SorteerGootClass</span></code>): meet het type beker en sorteert hem in een van vier goten. <strong>Deze klasse schrijf je zelf.</strong></p>
+<ul>
+<li><p>Het meetstation (<code class="docutils literal notranslate"><span class="pre">MeetstationClass</span></code>) bepaalt het producttype: <code class="docutils literal notranslate"><span class="pre">metaal_blank</span></code>, <code class="docutils literal notranslate"><span class="pre">metaal_zwart</span></code>, <code class="docutils literal notranslate"><span class="pre">kunstof_rood</span></code> of <code class="docutils literal notranslate"><span class="pre">kunstof_zwart</span></code>.</p></li>
+<li><p>Goot 1, 2 en 3 hebben een uitschuiver (<code class="docutils literal notranslate"><span class="pre">UitvoerGootClass</span></code>, gegeven); goot 4 ligt aan het eind van de band.</p></li>
+<li><p>Elke goot heeft een teller; een goot is vol bij 3 bekers.</p></li>
+</ul>
+</li>
+<li><p><strong>Sorteerstation</strong> (<code class="docutils literal notranslate"><span class="pre">SorteerStationClass</span></code>): coördineert de drie objecten.</p></li>
+</ul>
+</section>
+<section id="statediagram-sorteergootclass">
+<h2>Statediagram SorteerGootClass<a class="headerlink" href="#statediagram-sorteergootclass" title="Link to this heading"></a></h2>
+<p>De toestanden staan in <code class="docutils literal notranslate"><span class="pre">sorteerStates</span></code>:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Toestand</p></th>
+<th class="head"><p>Wat gebeurt er</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><em>wacht_op_start</em></p></td>
+<td><p>Klaar voor een nieuwe beker. Zit een goot vol, dan naar <em>goot_vol</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>stopper_uit</em></p></td>
+<td><p>Stopper uit en band aan; zodra de beker bij het meetstation staat naar <em>meten</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>meten</em></p></td>
+<td><p>Producttype bepalen en de goot kiezen. Goot 1-3: uitschuiver uit (<em>uitvoer_goot_uit</em>), goot 4: <em>transporteren_naar_goot</em>. Onbekend type: <em>error</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>uitvoer_goot_uit</em></p></td>
+<td><p>Wacht tot de gekozen uitschuiver uit is, dan <em>transporteren_naar_goot</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>transporteren_naar_goot</em></p></td>
+<td><p>Als de beker weg is: teller van de goot +1, band uit. Goot 1-3: <em>uitvoer_goot_in</em>, goot 4: <em>wacht_op_start</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>uitvoer_goot_in</em></p></td>
+<td><p>Wacht tot de uitschuiver in is, dan <em>wacht_op_start</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>goot_vol</em></p></td>
+<td><p>Wacht tot de goten geleegd zijn (<code class="docutils literal notranslate"><span class="pre">productTellerReset()</span></code>), dan <em>wacht_op_start</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>error</em> / <em>reset_error</em></p></td>
+<td><p>Band, stopper en <em>StationBezet</em> uit; na reset wachten tot alle uitschuivers in zijn.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="aan-de-slag">
+<h2>Aan de slag<a class="headerlink" href="#aan-de-slag" title="Link to this heading"></a></h2>
+<p>Maak gebruik van het voorbereide CODESYS project <em>“4 - Sorteerstation OO Programming.project”</em> in de map <strong>Workspace\Opdrachten</strong> (download: https://github.com/AvansMechatronica/Codesys_IAP.git).</p>
+<p>Het station werkt al met alleen het magazijn en de overzetter. Volg de TODO’s:</p>
+<ol class="arabic simple">
+<li><p><strong>Ontwerp</strong>: teken het klassediagram en het statediagram van SorteerGootClass voordat je programmeert.</p></li>
+<li><p><strong>SorteerGootClass</strong> (TODO 1 t/m 14): alle methodes zijn leeg, de attributen staan klaar.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">initialize()</span></code>: I/O koppelen met <code class="docutils literal notranslate"><span class="pre">REF=</span></code> en de deelobjecten (meetstation en uitvoergoten) hun eigen I/O geven.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">start()</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle()</span></code>, <code class="docutils literal notranslate"><span class="pre">noodstop()</span></code>, <code class="docutils literal notranslate"><span class="pre">reset()</span></code>, <code class="docutils literal notranslate"><span class="pre">isError()</span></code>, <code class="docutils literal notranslate"><span class="pre">isGootVol()</span></code>, <code class="docutils literal notranslate"><span class="pre">isKlaar()</span></code> en <code class="docutils literal notranslate"><span class="pre">productTellerReset()</span></code>.</p></li>
+<li><p>Laat in <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> de drie uitvoergoten elke cyclus hun eigen <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> uitvoeren, buiten de CASE.</p></li>
+</ul>
+</li>
+<li><p><strong>SorteerStationClass</strong> (TODO S1 t/m S10): neem de sorteergoot op in het station.</p>
+<ul class="simple">
+<li><p>Voeg het object <code class="docutils literal notranslate"><span class="pre">sorteerGoot</span></code> toe, geef het zijn I/O en roep elke cyclus zijn <code class="docutils literal notranslate"><span class="pre">cycle()</span></code> aan.</p></li>
+<li><p>Neem de sorteergoot mee in klaar, error, reset en noodstop.</p></li>
+<li><p>Start na het overzetten de sorteergoot en wacht tot die klaar is. Is een goot vol, dan gaat het station naar <em>service</em>; na het legen zet je de tellers terug.</p></li>
+</ul>
+</li>
+<li><p><strong>Testen</strong>: test de sorteergoot eerst los met de testprogramma’s in de map <em>TestProgramms</em> (SorteerTest, UitvoerGootTest), daarna het hele station.</p></li>
+</ol>
+<section id="tips">
+<h3>Tips<a class="headerlink" href="#tips" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Volg dezelfde spelregels als in opdracht 3: objecten praten alleen via methodes en komen nooit aan de I/O van een ander object.</p></li>
+<li><p>Wijzig nooit de code in de map <em>Simulatie</em>.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Voettekst">
+        <a href="overzetter_programming.html" class="btn btn-neutral float-left" title="Opdracht 3: Twee objecten laten samenwerken" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Vorige</a>
+        <a href="codesys_installatie.html" class="btn btn-neutral float-right" title="Codesys installatie" accesskey="n" rel="next">Volgende <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Avans ATIx: Gerard Harkema.</p>
+  </div>
+
+  Gebouwd met <a href="https://www.sphinx-doc.org/">Sphinx</a> met een
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thema</a>
+    geleverd door <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
