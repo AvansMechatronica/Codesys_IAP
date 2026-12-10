@@ -1,56 +1,58 @@
-# Thema: Structured Text Programming
-## Context: Bekermagazijn
+# Opdracht 1: Structured Text
+*Les 1, presentaties: "Structured Text" en "Structured Text syntax" (naslag)*
 
-In deze opdracht ga je het bekermagazijn programeren in de **IEC-61131 PLC programeertaal Structured Text**.
+## Leerdoel
+Je schrijft een besturing in Structured Text voor het bekermagazijn, ontworpen met een UML-statediagram, en test die in simulatie tegen een testspecificatie.
 
-![image](../images/beker_magazijn_real_world.png)
-
-**Bekermagzijn Realworld**
+## De opstelling: het bekermagazijn
+Een cilinder stoot steeds één beker uit het magazijn. Je bedient het magazijn met de knoppen start, reset en noodstop; drie lampen (groen, geel en rood) geven de toestand aan.
 
 ![image](../images/beker_magazijn_sumulatie.png)
 
-**Bekermagzijn Simulatie**
+**Bekermagazijn in de simulatie**
 
-## Besturingseisen
-De volgende besturingseisen zijn aan de orde:
-* Na opstarten programma gaat groene-lamp branden
-* Na drukken op “start” wordt 1 beker uitgestoten
-    * Alleen als het magazijn niet leeg is
-    * Gedurende het uitstoten is groene-lamp uit
-*Als magazijn leeg is zal gele-lamp oplichten
-*Als gestart wordt als magazijn leeg is zal rode-lamp oplichten en groene lamp uitgaan. Het systeem gaat in  de “Error”
-*De “Error” situatie kan worden opgelost door het geven van een Reset
-    * Na de Reset gaat de rode-lamp uit en de groene-lamp aan
-* Als er op de “noodstop” wordt gedrukt worden alle actuatoren (direct) gedeactiveerd en gaat het systeem in “Error”
+### Besturingseisen
+* Na opstarten brandt de groene lamp.
+* Start stoot één beker uit, alleen als het magazijn niet leeg is; tijdens het uitstoten is groen uit.
+* Is het magazijn leeg, dan brandt de gele lamp.
+* Start bij een leeg magazijn: rode lamp aan, groene uit, het systeem gaat in **error**.
+* Reset heft de error op: rood uit, groen aan.
+* Noodstop: alle actuatoren worden direct uitgeschakeld en het systeem gaat in **error**.
 
-## Opdracht 1 Simulatie
-* Maak eerst een testspecificatie
-* Maak een structured-tekst programma van de beschreven besturingseisen 
-* Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“1 - Magazijn Structured Text.project”*
-    * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
-    * Zie map: Workspace\Opdrachten
-* Plaats je structured tekst code in de “main (PRG)” POU
-    * Volg de TODO's in Main: de declaraties en de lege CASE-takken staan al klaar
-    * Maak zelf de enumeratie **magazijnStates** met de toestanden uit het statediagram en haal daarna het commentaar rond eState en de CASE weg
-    * *Let op: Wijzig in geen geval de code in de map Simulatie*
+### De I/O in de GVL
+De inputs (`Ix_...`) en outputs (`Qx_...`) van het magazijn zijn gedeclareerd in de GVL, bijvoorbeeld `Ix_MagazijnLeeg`, `Ix_UitstoterBekerIn`, `Ix_UitstoterBekerUit` en `Qx_BekerUitstoten`. Jouw code komt in het programma **Main (PRG)**.
 
-* Test simulatie de simulatie aan de hand van je testspecificatie
+## Van statediagram naar code
+Eerst ontwerpen, dan programmeren. Het gedrag van het magazijn staat in een UML-statediagram:
 
-### Tips voor de opdracht
-* Maak gebruik van de handleiding van Codesys, zie Blackboard
-* Plaats programma’s in de tab “POUs”, Programma, kies functionele programma namen
-* De Inputs en Outputs zijn gedefinieerd in de GVL lijst.
-* Gebruik de juiste prefix voor de namen van variabelen
-* Zorg dat het “Device (CODESYS Control Win V3)” project actief is
+![image](../images/les1_statediagram_magazijn.png)
 
-## Opdracht 2 Realworld
-* Om het programma te testen in realworld wordt er gebruik gemaakt van één van de PLC opstellingen met een bekermagazijn.
-* Configureer de inputs en outputs van de Hitachi PLC
-* Zoek de juiste IO op in de documentatie van de PLC opstelling
-* Gebruik het programma (“main” POU) uit opdracht 1(simulatie) om de werking te testen
-* Test de functionaliteit van het programma aan de hand van je testspecificatie
+* Een **toestand** is een afgeronde rechthoek.
+* Een **event** staat als tekst bij de pijl, een **[guard]** is een voorwaarde voor de overgang.
+* Noodstop leidt vanuit elke toestand naar *error*.
 
-### Tips voor de opdracht
-* Zorg dat het “HX-CP1S08 CPU (HX-CP1S08)” project actief is
-* Configureer de gateway op de juiste wijze
+Het statediagram zet je in twee stappen om naar Structured Text: de toestanden worden een **ENUM** en elke toestand krijgt een eigen tak in een **CASE**.
+
+![image](../images/les1_enum_case.png)
+
+### Cilinderslag bewaken met een TON
+Zonder lucht of met een defecte eindschakelaar blijft de besturing in *travel_out* of *travel_in* hangen. Bewaak de slag daarom met een timer (TON): duurt de slag te lang, dan volgt een time-out naar *error*. Roep de timer elke cyclus aan, buiten de CASE.
+
+![image](../images/les1_ton_bewaking.png)
+
+## Aan de slag
+Maak gebruik van het voorbereide CODESYS project *"1 - Magazijn Structured Text.project"* in de map **Workspace\Opdrachten** (download: https://github.com/AvansMechatronica/Codesys_IAP.git).
+
+1. **Testspecificatie**: maak eerst een testspecificatie met minimaal 6 testgevallen: start, leeg, start bij leeg magazijn, reset, noodstop en opnieuw vullen. Bedenk ook wat de besturing moet doen bij de foutknoppen in de simulatie (luchtdruk, *Is In*, *Is Uit*).
+2. **ENUM + CASE**: volg de TODO's in Main.
+    * De declaraties (`rtStart`, `rtReset`, `tonSlag`) en de lege CASE-takken staan al klaar.
+    * Maak zelf de enumeratie **magazijnStates** (DUT) met de toestanden uit het statediagram.
+    * Haal daarna het commentaar rond `eState` en de CASE weg en schrijf de besturing.
+3. **Testen**: test in de simulatie tegen je testspecificatie, ook met de foutknoppen.
+
+### Tips
+* Gebruik flanken (`R_TRIG`) voor de knoppen: een event is precies één cyclus TRUE.
+* Gebruik de juiste prefix voor de namen van variabelen.
+* Zorg dat de simulatie-applicatie actief is.
+* Wijzig nooit de code in de map *Simulatie*.
+* De syntax van Structured Text (datatypes, IF/CASE/FOR, STRUCT/ENUM/ARRAY, functies en functieblokken) vind je in de presentatie "Structured Text syntax".

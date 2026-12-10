@@ -9,9 +9,7 @@ Welkom bij de Codesys Geavanceerd PLC Programmeren workshop
 **Codesys Geavanceerd PLC Programmeren workshop** is een workshop voor Avans studenten die de module Industriële Automatiseringsprincipes volgen in het kader van de differentiatie Automatisering & Smart Industrie
 
 .. note::
-   Bij de uitvoering van de opdrachten wordt ervan uitgegaan dat de toegepaste PLC "Nieuw uit doos" is. Je dient zelf te onderzoeken hoe de PLC in bedrijf genomen kan worden.
-
-
+   Alle opdrachten worden in de simulatie van CODESYS uitgevoerd; je hebt geen fysieke PLC nodig. De opdrachten sluiten aan op de presentaties van de lessen 1 tot en met 3.
 
 .. toctree::
    :maxdepth: 2
@@ -19,8 +17,9 @@ Welkom bij de Codesys Geavanceerd PLC Programmeren workshop
 
    documentation/inleiding.md
    documentation/structured_text_programming.md
-   documentation/object_oriented_programming.md   
-   documentation/statemachine_programming.md
+   documentation/object_oriented_programming.md
+   documentation/overzetter_programming.md
+   documentation/sorteerstation_programming.md
    documentation/codesys_installatie.md
 
 Deze workshop is ontwikkeld door:

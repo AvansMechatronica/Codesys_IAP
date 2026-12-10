@@ -1,6 +1,6 @@
 # Codesys installatie
 
-Voor de uitvoering van deze workshops wordt gebruik gemaakt van Codesys met support voor Hitachi PLC's.
+Voor de uitvoering van deze workshop wordt gebruik gemaakt van CODESYS V3.5. De opdrachten draaien in de simulatie; het Hitachi-package en de USB-drivers heb je alleen nodig als je met een Hitachi PLC werkt.
 Je kunt deze downloaden vanaf de [HiFlex-site](https://shop.hiflex.nl/assortiment/plcs/hx-cp1s08-cpu)
 
 Je dient de volgende onderdelen te installeren:

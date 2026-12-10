@@ -1,100 +1,89 @@
-# Thema: Object Oriented Programming
-## Context: Bekermagazijn
+# Opdracht 2: Eén klasse, één object
+*Les 2, presentatie: "Eén klasse, één object"*
 
-In deze opdracht ga je het bekermagazijn Object Georiënteerd programeren
+## Leerdoel
+Je brengt de besturing uit opdracht 1 onder in de klasse **MagazijnClass** volgens een gegeven klassediagram, maakt er een object van en koppelt de I/O via referenties. Daarna laat je twee objecten van dezelfde klasse samenwerken.
 
-![image](../images/beker_magazijn_real_world.png)
+## Waarom een klasse?
+In opdracht 1 kent Main precies één magazijn, met vaste namen uit de GVL. Een tweede magazijn betekent: alle code kopiëren en elke variabelenaam aanpassen. Met een klasse schrijf je de code één keer en maak je er zoveel objecten van als je nodig hebt, elk met zijn eigen toestand en zijn eigen I/O.
 
-**Bekermagzijn Realworld**
+In CODESYS is een klasse een `FUNCTION_BLOCK` met methodes. Een object doet niets uit zichzelf: roep `magazijn.cycle()` elke PLC-cyclus aan, daarin draait het statediagram. Het object maak je aan in het testprogramma **MagazijnTest**; dat vervangt de Main uit opdracht 1.
 
-![image](../images/beker_magazijn_sumulatie.png)
+## Het klassediagram van MagazijnClass
+![image](../images/les2_klassediagram_magazijn.png)
 
-**Bekermagzijn Simulatie**
+* **-** *private*: alleen de klasse zelf ziet het. Attributen zijn altijd private.
+* **+** *public*: andere programma's mogen de methode aanroepen.
 
-## Besturingseisen
-De volgende besturingseisen zijn aan de orde:
-* Na opstarten programma gaat groene-lamp branden
-* Na drukken op “start” wordt 1 beker uitgestoten
-    * Alleen als het magazijn niet leeg is
-    * Gedurende het uitstoten is groene-lamp uit
-*Als magazijn leeg is zal gele-lamp oplichten
-*Als gestart wordt als magazijn leeg is zal rode-lamp oplichten en groene lamp uitgaan. Het systeem gaat in  de “Error”
-*De “Error” situatie kan worden opgelost door het geven van een Reset
-    * Na de Reset gaat de rode-lamp uit en de groene-lamp aan
-* Als er op de “noodstop” wordt gedrukt worden alle actuatoren (direct) gedeactiveerd en gaat het systeem in “Error”
+### De methodes van MagazijnClass
+* **cycle()**: voert elke PLC-cyclus het statediagram uit en schrijft de outputs.
+* **initialize(IORef)**: koppelt de I/O van het object (zie *I/O via referenties*).
+* **start() : BOOL**: start het uitstoten van één beker. Start bij een leeg magazijn gaat naar error.
+* **noodstop()**: zet alle actuatoren direct uit; het object gaat in error.
+* **reset()**: heft de error op.
+* **isError() : BOOL**: TRUE als het object in error staat.
+* **isMagazijnLeeg() : BOOL**: TRUE als het magazijn leeg is.
+* **isKlaar() : BOOL**: TRUE als er een nieuwe start gegeven kan worden.
 
-## Opdracht 1 Simulatie
-* Maak eerst een testspecificatie
-* Maak een object-georiënteerd structured-tekst programma van de beschreven besturingseisen.
-* Ga uit van de hieronder getoonde klassendiagram van het magazijn
+`start()`, `noodstop()` en `reset()` wijzigen alleen `eState`; de outputs worden in `cycle()` geschreven.
 
-![image](../images/klasse_diagram_1.png)
+## Statediagram naar cycle()
+Het statediagram uit opdracht 1 blijft hetzelfde; de CASE verhuist naar de methode `cycle()`. Elke cyclus doet `cycle()` dezelfde vier stappen:
 
-### De memberfuncties van de MagazijnClass
-* **cycle()**: Update de actuatoren(outputs) aan de hand van toestandsveranderingen van de sensoren(inputs)
-* **start()**: Start het uitstoten van een beker uit het magazijn. Als het magazijn wordt gestart en het is leeg dan gaat het in de fout-toestand
-* **isError()**: Geeft middels een BOOL weer dat er een fout tijdens het uitstoten is opgetreden
-* **isMagazijnLeeg()**: Geeft middels een BOOL weer dat het magazijn leeg is
-* **isKlaar()**: Geeft middels een BOOL weer er een nieuwe start gegeven kan worden
-* **noodstop()**: Voert een noodstop uit, alle actautoren(outputs) worden gedeactiveert, het object gaat in de fout-toestand
-* **reset()**: heft een fout-toestand op
+![image](../images/les2_cycle_stappen.png)
 
-### Tips voor de opdracht
-* Maak hiervoor gebruik van het voorbereide Codesys project:
-    * *“2-1 - Magazijn OO Programming.project”*
-        * Download: https://github.com/AvansMechatronica/Codesys_IAP.git
-        * Zie map: Workspace\Opdrachten
-* Volg de TODO's in het project
-* Het hoofdprogramma “MagazijnTest” POU is grotendeels voorbereid
-    * De klasse **“magazijnClass”** is in de “MagazijnTest” POU afgeleid als “magazijn” object.
-    * Koppel de I/O via een **magazijnIO**-structuur met REF= en geef die met **initialize()** aan het object
-    * Let op: Wijzig in geen geval de code in de map Simulatie
-* Maak de klasse **“MagazijnClass”** compleet
-    * Maak de enumeratie **magazijnStates** met de toestanden uit het statediagram
-    * De member functies zijn al gedeclareerd; maak de code voor alle memberfuncties van de klasse compleet
-* Test simulatie de simulatie aan de hand van je testspecificatie
+1. **Input events detecteren**: flanken met `R_TRIG` (`rtUit`, `rtIn`).
+2. **Bewaken**: de timer `tonSlag` bijwerken; duurt een slag te lang, dan is dat een time-out.
+3. **Statemachine bijwerken**: `CASE eState OF`; bij een event of time-out volgt een transitie.
+4. **Outputs schrijven**: bij de transitie.
 
-### Vervolgopdracht: twee magazijnen
-* Maak gebruik van het voorbereide Codesys project *“2-2 - Dual Magazijn OO Programming.project”* (map Workspace\Opdrachten)
-* De klasse **“MagazijnClass”** is gegeven en verander je niet; je werkt alleen in “MagazijnTest”
-* Maak twee objecten van **MagazijnClass**, elk met hun eigen I/O (io1, io2, REF= en initialize())
-* Na één druk op start stoot het programma om de beurt een beker uit magazijn 1 en magazijn 2, tot beide magazijnen leeg zijn
-* Bediening en signalering zijn gezamenlijk; test met de visualisatie **DualMagazijnHMI**
+## I/O via referenties
+Gebruikt de klasse de GVL direct, dan werkt ze maar voor één magazijn met vaste namen. Daarom krijgt het object zijn I/O via een structuur met referenties, **magazijnIO**. In het testprogramma koppel je elk signaal met `REF=` aan de GVL en geef je de structuur met `initialize()` aan het object. Het attribuut `xGekoppeld` zorgt dat `cycle()` pas iets doet als de referenties geldig zijn.
 
-## Opdracht 2 Realworld
-* Om het programma te testen in realworld wordt er gebruik gemaakt van één van de PLC opstellingen met een bekermagazijn.
-* Configureer de inputs en outputs van de Hitachi PLC
-    * Zoek de juiste IO op in de documentatie van de PLC opstelling
-* Gebruik het programma (“main” POU) uit deze opdracht (simulatie) om de werking te testen
-* Test de functionaliteit van het programma aan de hand van je testspecificatie
+![image](../images/les2_io_referenties.png)
 
-## Opdracht 3 HMI
+## Opdracht 2-1: MagazijnClass
+Maak gebruik van het voorbereide CODESYS project *"2-1 - Magazijn OO Programming.project"* in de map **Workspace\Opdrachten** (download: https://github.com/AvansMechatronica/Codesys_IAP.git). Volg de TODO's in het project.
+
+1. **ENUM en referenties**
+    * Maak de enumeratie **magazijnStates** met de toestanden uit het statediagram en haal het commentaar rond `eState` weg.
+    * Koppel in **MagazijnTest** de I/O: vul een `magazijnIO`-structuur met `REF=` en roep `magazijn.initialize()` aan.
+2. **CASE overzetten naar cycle()**: maak `cycle()` en de overige methodes compleet. De methodes zijn al gedeclareerd.
+3. **Testen**: met de testspecificatie uit opdracht 1. Die moet ongewijzigd slagen.
+
+### Tips
+* Pas de besturing alleen aan in MagazijnClass en MagazijnTest.
+* Wijzig nooit de code in de map *Simulatie*.
+
+## Opdracht 2-2: twee magazijnen
+Twee magazijnen, één MagazijnClass. Maak gebruik van het voorbereide CODESYS project *"2-2 - Dual Magazijn OO Programming.project"* in de map **Workspace\Opdrachten**.
+
+**MagazijnClass is gegeven en verander je niet.** Je werkt alleen in **MagazijnTest**; volg de TODO's.
+
+1. **I/O toekennen**: maak twee objecten van MagazijnClass, elk met een eigen `magazijnIO` (`io1`, `io2`), gekoppeld met `REF=` en `initialize()`.
+2. **Bediening**: één set knoppen voor beide magazijnen: start, stop, reset en noodstop.
+3. **Samenwerken**: na één druk op start stoot het programma om de beurt een beker uit magazijn 1 en magazijn 2, tot beide magazijnen leeg zijn. Een leeg magazijn wordt overgeslagen.
+4. **Signalering**: één set lampen voor beide magazijnen. Test met de visualisatie **DualMagazijnHMI**.
+
+Zo zie je de belofte van object-georiënteerd programmeren: de klasse gebruik je twee keer zonder één regel code te kopiëren.
+
+## Extra opdracht: HMI
 * Maak een HMI waarop de volgende items aanwezig zijn:
-    * **Aantal uitgestoten**: Teller(indicator) welke aan geeft hoeveel bekers zijn uitgestoten
-    * **Reset aantal**: Knop(control) waarmee de teller van het aantal uitgestoten bekers op 0 gezet kan worden.
-    * **Error**: Lamp(indicator) die aangeeft dat het systeem in de fout toestand staat
-* Bij de HMI hoort de klasse **“hmiClass”**
+    * **Aantal uitgestoten**: teller (indicator) die aangeeft hoeveel bekers er per magazijn zijn uitgestoten
+    * **Reset aantal**: knop (control) waarmee de teller van het aantal uitgestoten bekers op 0 gezet kan worden
+    * **Error**: lamp (indicator) die aangeeft dat het systeem in de fout-toestand staat
+* Bij de HMI hoort de klasse **hmiClass**
 
 ![image](../images/klasse_diagram_2.png)
 
-### De memberfuncties van de hmiClass
-* **incrementAantal()**: Verhoogt het aantal bekers indicator op het hmi-paneel met 1
-* **getAantal()**: Geeft het aantal getelde bekers terug aan aanroepende klasse.
-* **setError()**: Afhankelijk van een meegegeven parameter zal de Error-lamp van de hmi oplichten.
-* **reset()**: Zet de Error lamp uit en zet de teller van het aantal bekers op 0
+### De methodes van hmiClass
+* **incrementAantal()**: verhoogt het aantal bekers op het HMI-paneel met 1
+* **getAantal()**: geeft het aantal getelde bekers terug aan de aanroepende klasse
+* **setError()**: afhankelijk van een meegegeven parameter licht de Error-lamp op
+* **reset()**: zet de Error-lamp uit en zet de teller van het aantal bekers op 0
 
-### Tips voor de opdracht
-* Maak een hmi paneel(visualisatie)
-    * Plaats de 3 indicators/controls (aantal, Reset aantal en Error)
-    * Koppel de indicators/controls aan een globale variabele
-        * Kies functionele namen
-* Maak een klasse **“hmiClass”**
-    * met bijbehorende memberfuncties
-* Maak een afgeleid object van de **“hmiClass”** klasse in het “MagazijnTest” POU
-    * Kies een functionele naam voor het object
-* Maak de “MagazijnTest” POU compleet, zodanig dat de hmi gaat functioneren
-    * Test de functionaliteit
-        * Simulatie
-        * Real World
-
-
+### Tips
+* Maak een HMI-paneel (visualisatie) met de 3 indicators/controls (aantal, Reset aantal en Error) en koppel ze aan globale variabelen met functionele namen.
+* Maak de klasse **hmiClass** met de bijbehorende methodes.
+* Maak een object van **hmiClass** in MagazijnTest, met een functionele naam.
+* Maak MagazijnTest compleet, zodat de HMI gaat functioneren, en test in de simulatie.
